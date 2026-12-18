@@ -471,6 +471,7 @@ function build-grpc {
         -DCMAKE_INSTALL_PREFIX=`"$DEPS_DIR`"^`
         -DCMAKE_BUILD_TYPE=`"$MSBUILD_CONFIGURATION`"^`
         -DZLIB_LIBRARY=`"$DEPS_DIR\lib\zlib_a.lib`"^`
+        -DCMAKE_CXX_STANDARD=17^`
         -DgRPC_BUILD_CSHARP_EXT=OFF^`
         -DgRPC_BUILD_GRPC_CSHARP_PLUGIN=OFF^`
         -DgRPC_BUILD_GRPC_NODE_PLUGIN=OFF^`
