@@ -25,7 +25,7 @@ SQLITE3_VERSION="3510100" #3.51.1
 LIBDEFLATE_VERSION="c8c56a20f8f621e6a966b716b31f1dedab6a41e3" #1.25 - see above note about "v" prefixes
 LIBRDKAFKA_VER="2.12.1"
 LIBZSTD_VER="1.5.7"
-LIBGRPC_VER="1.76.0"
+LIBGRPC_VER="1.86.1"
 LIBSNAPPY_VER="1.2.2"
 SASL2_VERSION="2.1.28"
 LIBDATACHANNEL_VERSION="443f6934d9007eb7076ab7825ba330f355fcbead" #v0.24.5 - see above note about "v" prefixes
@@ -46,7 +46,7 @@ EXT_ARRAYDEBUG_VERSION="0.2.2"
 EXT_ENCODING_VERSION="1.0.1"
 EXT_RDKAFKA_VERSION="6.0.4"
 EXT_ZSTD_VERSION="0.15.2"
-EXT_GRPC_VERSION="1.76.0"
+EXT_GRPC_VERSION="3f03e495cbe5918afad7f0c96398bf0b5d5cec1e" #grpc 1.86.1 port, IvanCraft623/php-grpc
 EXT_VANILLAGENERATOR_VERSION="abd059fd2ca79888aab3b9c5070d83ceea55fada"
 # ext-quiche is a Rust cdylib (built with cargo, not PHP autoconf). Pin to a
 # branch name (e.g. "master"), tag, or 40-char commit SHA — the build step
@@ -1542,7 +1542,7 @@ get_github_extension "arraydebug" "$EXT_ARRAYDEBUG_VERSION" "axolotl-pm" "ext-ar
 
 get_github_extension "encoding" "$EXT_ENCODING_VERSION" "axolotl-pm" "ext-encoding"
 
-get_github_extension "grpc" "$EXT_GRPC_VERSION" "larryTheCoder" "php-grpc"
+get_github_extension "grpc" "$EXT_GRPC_VERSION" "IvanCraft623" "php-grpc"
 
 get_github_extension "vanillagenerator" "$EXT_VANILLAGENERATOR_VERSION" "NetherGamesMC" "ext-vanillagenerator"
 

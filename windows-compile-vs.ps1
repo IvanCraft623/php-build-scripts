@@ -17,7 +17,7 @@ $LEVELDB_MCPE_VER="1c7564468b41610da4f498430e795ca4de0931ff" #release not tagged
 $LIBDEFLATE_VER="96836d7d9d10e3e0d53e6edb54eb908514e336c4" #1.24 - see above note about "v" prefixes
 $LIBRDKAFKA_VER="2.12.1"
 $LIBZSTD_VER="1.5.7"
-$LIBGRPC_VER="1.76.0"
+$LIBGRPC_VER="1.86.1"
 $LIBSNAPPY_VER="1.2.2"
 $LIBDATACHANNEL_VER="443f6934d9007eb7076ab7825ba330f355fcbead" #v0.24.5 - see above note about "v" prefixes
 
@@ -38,7 +38,7 @@ $PHP_ENCODING_VER="1.0.1"
 $PHP_VANILLAGENERATOR_VER="2.1.7"
 $PHP_LIBKAFKA_VER="6.0.4"
 $PHP_ZSTD_VER="0.15.2"
-$PHP_GRPC_VER="1.76.0"
+$PHP_GRPC_VER="3f03e495cbe5918afad7f0c96398bf0b5d5cec1e" #grpc 1.86.1 port, IvanCraft623/php-grpc
 $PHP_WEBRTC_VER="0.3.1"
 
 $PHP_IGBINARY_VER_PHP85="3.2.17RC1"
@@ -748,7 +748,7 @@ function download-php-extensions {
     get-github-extension "encoding"              $PHP_ENCODING_VER              "axolotl-pm" "ext-encoding"
     get-github-extension "rdkafka"               $PHP_LIBKAFKA_VER              "arnaud-lb" "php-rdkafka"
     get-github-extension "zstd"                  $PHP_ZSTD_VER                  "kjdev"     "php-ext-zstd"
-    get-github-extension "grpc"                  $PHP_GRPC_VER                  "larryTheCoder" "php-grpc"
+    get-github-extension "grpc"                  $PHP_GRPC_VER                  "IvanCraft623" "php-grpc"
 
     # Vanilla generator depend on this folder, the compiler will not be able
     # to find these dependencies if the folder name were to change
