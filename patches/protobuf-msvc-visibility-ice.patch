@@ -1,0 +1,32 @@
+diff --git a/src/google/protobuf/descriptor.cc b/src/google/protobuf/descriptor.cc
+index f97d206..0b8cab2 100644
+--- a/src/google/protobuf/descriptor.cc
++++ b/src/google/protobuf/descriptor.cc
+@@ -8377,12 +8377,21 @@ void DescriptorBuilder::CheckVisibilityRules(FileDescriptor* file,
+   VisibilityCheckerState state;
+ 
+   // Build our state object so we can apply rules based on type.
+-  internal::VisitDescriptors(
+-      *file, proto,
+-      [&](const auto& descriptor, const auto& proto)
+-          -> decltype(CheckVisibilityRulesVisit(descriptor, proto, state)) {
+-        CheckVisibilityRulesVisit(descriptor, proto, state);
+-      });
++  // Explicit overloads instead of a generic lambda with a decltype return
++  // type: that form triggers an internal compiler error (C1001) in MSVC 14.44.
++  struct VisibilityVisitor {
++    DescriptorBuilder* self;
++    VisibilityCheckerState& state;
++    void operator()(const Descriptor& descriptor,
++                    const DescriptorProto& proto) const {
++      self->CheckVisibilityRulesVisit(descriptor, proto, state);
++    }
++    void operator()(const EnumDescriptor& descriptor,
++                    const EnumDescriptorProto& proto) const {
++      self->CheckVisibilityRulesVisit(descriptor, proto, state);
++    }
++  };
++  internal::VisitDescriptors(*file, proto, VisibilityVisitor{this, state});
+ 
+   // In edition 2024 we only enforce STRICT visibilty rules. There are possibly
+   // more rules to come in future editions, but for now just apply the rule for
