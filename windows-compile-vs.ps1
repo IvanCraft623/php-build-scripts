@@ -465,12 +465,6 @@ function build-grpc {
 
     (& cmd.exe /c "git submodule update --depth=1 --init 2>&1") >> $log_file
 
-    #MSVC 14.44 crashes (C1001) on a generic lambda in protobuf's descriptor.cc, the patch replaces it with plain overloads
-    (& cmd.exe /c "git -C third_party\protobuf apply --ignore-whitespace `"$PSScriptRoot\patches\protobuf-msvc-visibility-ice.patch`" 2>&1") >> $log_file
-    if ($LASTEXITCODE -ne 0) {
-        pm-fatal-error "Failed to apply protobuf-msvc-visibility-ice.patch"
-    }
-
     write-configure
     sdk-command "cmake -GNinja^
         -DCMAKE_PREFIX_PATH=`"$DEPS_DIR`"^`
