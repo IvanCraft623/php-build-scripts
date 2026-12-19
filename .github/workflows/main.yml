@@ -15,6 +15,7 @@ jobs:
   all-builds:
     name: PM${{ matrix.pm-version-major }} - PHP ${{ matrix.php-version-base }}
     strategy:
+      fail-fast: false
       matrix:
         include:
           - pm-version-major: 5
