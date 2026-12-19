@@ -30,7 +30,7 @@ LIBSNAPPY_VER="1.2.2"
 SASL2_VERSION="2.1.28"
 LIBDATACHANNEL_VERSION="443f6934d9007eb7076ab7825ba330f355fcbead" #v0.24.5 - see above note about "v" prefixes
 
-EXT_PMMPTHREAD_VERSION="de0d03b6ffecb1a03c06bb47912c2257c0b02b65"
+EXT_PMMPTHREAD_VERSION="4f2a51635239ca32e01ad0163569d28af459bec9" #axolotl-pm fork head + thread names
 EXT_YAML_VERSION="2.3.0"
 EXT_LEVELDB_VERSION="0.3.1"
 EXT_CHUNKUTILS2_VERSION="0.3.6"
@@ -1508,7 +1508,7 @@ function get_pecl_extension {
 cd "$BUILD_DIR/php"
 write_out "PHP" "Downloading additional extensions..."
 
-get_github_extension "pmmpthread" "$EXT_PMMPTHREAD_VERSION" "larryTheCoder" "ext-pmmpthread"
+get_github_extension "pmmpthread" "$EXT_PMMPTHREAD_VERSION" "NetherGamesMC" "ext-pmmpthread"
 
 get_github_extension "yaml" "$EXT_YAML_VERSION" "php" "pecl-file_formats-yaml"
 
