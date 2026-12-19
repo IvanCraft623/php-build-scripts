@@ -46,7 +46,7 @@ EXT_ARRAYDEBUG_VERSION="0.2.2"
 EXT_ENCODING_VERSION="1.0.1"
 EXT_RDKAFKA_VERSION="6.0.4"
 EXT_ZSTD_VERSION="0.15.2"
-EXT_GRPC_VERSION="3f03e495cbe5918afad7f0c96398bf0b5d5cec1e" #grpc 1.86.1 port, IvanCraft623/php-grpc
+EXT_GRPC_VERSION="4d433049f3b512f388c5b3d5a7802c90b4dd60b8" #grpc 1.86.1 port, IvanCraft623/php-grpc
 EXT_VANILLAGENERATOR_VERSION="abd059fd2ca79888aab3b9c5070d83ceea55fada"
 # ext-quiche is a Rust cdylib (built with cargo, not PHP autoconf). Pin to a
 # branch name (e.g. "master"), tag, or 40-char commit SHA — the build step
